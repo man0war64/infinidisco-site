@@ -600,7 +600,7 @@ a.pillar:hover { background: #ECECEC; }
 .only-read { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* a long headline crosses the ball on wide screens: the ball falls into shade behind it */
 @media (min-width: 900px) {
-  [data-ball="home"] .hero-row { z-index: 0; }
-  [data-ball="home"] .hero-row > div { position: relative; }
-  [data-ball="home"] .hero-row > div::before { content: ""; position: absolute; z-index: -1; inset: -22px -40px; border-radius: 40px; background: rgba(31,31,31,.8); box-shadow: 0 0 44px 34px rgba(31,31,31,.8); pointer-events: none; }
+  .org-hero .hero-row { z-index: 0; }
+  .org-hero .hero-row > div { position: relative; }
+  .org-hero .hero-row > div::before { content: ""; position: absolute; z-index: -1; inset: -22px -40px; border-radius: 40px; background: rgba(31,31,31,.8); box-shadow: 0 0 44px 34px rgba(31,31,31,.8); pointer-events: none; }
 }

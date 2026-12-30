@@ -17,7 +17,8 @@ function run() {
   // where the ball sits (parts of the hero's width and height), how fast it turns, and how often a reply goes out
   var M = { home: { x: .71, y: .5, r: .43, speed: .11, every: 1.1 },
             in: { x: .80, y: .62, r: .72, speed: .07, every: .45 },
-            between: { x: .72, y: .46, r: .36, speed: .06, every: 1.9 } }[mode] || {};
+            between: { x: .72, y: .46, r: .36, speed: .06, every: 1.9 },
+            ai: { x: .73, y: .52, r: .5, speed: .09, every: .7 } }[mode] || {};
   // the same numbers every time, so the waiting preview and the arriving page show the same ball
   var seed = 7 + mode.length * 13;
   function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }

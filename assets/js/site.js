@@ -352,7 +352,7 @@ function pageNav() {
     document.documentElement.classList.remove('pt-entering'); return;
   }
   var root = document.documentElement, body = document.body, nav = document.querySelector('.nav');
-  var ORDER = ['index.html', 'in-class.html', 'between-classes.html'];
+  var ORDER = ['index.html', 'information.html', 'applications.html', 'human-ai.html'];
   var busy = false;
 
   // ---- pages are changed in place: the next page's HTML is fetched (on hover, ahead of the click), and behind
