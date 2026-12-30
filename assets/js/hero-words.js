@@ -1,54 +1,70 @@
-/* infiniDisco: "I learn" and "we learn" around the ball on the home page. One of the two at a time beams away
-   (discoBeam in site.js, the menu's transporter) and arrives somewhere else in another language. The two are never in
-   the same language, never cover the headline, the menu or each other, and stay by the ball's edge. Still for reduced
-   motion and in the page switch's previews. Runs again each time the home page is swapped in; DiscoPage ends it. */
+/* infiniDisco: "I learn" (white) and "we learn" (blue) in five languages around the ball on the home page, in many
+   sizes. One at a time beams away (discoBeam in site.js, the menu's transporter) and arrives somewhere else as another
+   word in another size. No word shows twice at once; none covers the headline, the menu, the ball or another word.
+   Still for reduced motion and in the page switch's previews. Runs again each time the home page is swapped in;
+   DiscoPage ends it. */
 (function () {
   var hero = document.querySelector('[data-ball]'), box = hero && hero.querySelector('.hero-words');
   if (!box || !hero.ball) return;
   var root = document.documentElement, words = Array.prototype.slice.call(box.children);
-  var LANGS = ['la', 'en', 'zh-Hans', 'hu', 'fr'];
-  var SAY = { la: ['disco', 'discimus'], en: ['I learn', 'we learn'], 'zh-Hans': ['我学习', '我们学习'], hu: ['tanulok', 'tanulunk'], fr: ['j’apprends', 'nous apprenons'] };
+  var SAY = [['la', 'disco', 'discimus'], ['en', 'I learn', 'we learn'], ['zh-Hans', '我学习', '我们学习'], ['hu', 'tanulok', 'tanulunk'], ['fr', 'j’apprends', 'nous apprenons']];
+  var ALL = [];                                  // every word: { lang, text, we }, the Latin pair first
+  SAY.forEach(function (l) { ALL.push({ lang: l[0], text: l[1], we: false }, { lang: l[0], text: l[2], we: true }); });
   var still = root.classList.contains('pt-preview') || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !box.animate;
-  var EVERY = 3600, beam = null, timer = 0, turn = 0, over = false;
+  var EVERY = 2100, beam = null, timer = 0, last = null, over = false;
 
-  // the first places are the same every time, so the waiting preview and the arriving page match
-  var seed = 11;
+  // the first arrangement is the same every time, so the waiting preview and the arriving page match
+  var seed = 0;
   function same() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
 
   function rectOf(el) { var h = hero.getBoundingClientRect(), r = el.getBoundingClientRect(); return { l: r.left - h.left, t: r.top - h.top, r: r.right - h.left, b: r.bottom - h.top }; }
   function hits(a, b, pad) { return a.l < b.r + pad && a.r > b.l - pad && a.t < b.b + pad && a.b > b.t - pad; }
-  // a free place for a word: just off the ball's edge (over it by a little when there is no other room)
-  function place(w, other, rnd) {
-    var W = hero.clientWidth, H = hero.clientHeight, b = hero.ball, m = W < 700 ? 20 : 40, ww = w.offsetWidth, wh = w.offsetHeight;
+  function show(w, say) { w.say = say; w.lang = say.lang; w.textContent = say.text; w.classList.toggle('is-we', say.we); }
+  // a size and a free place for a word; from tries near the largest size down to the smallest
+  function place(w, rnd) {
+    var W = hero.clientWidth, H = hero.clientHeight, b = hero.ball, phone = W < 700, m = phone ? 18 : 36, top = phone ? 70 : 84;
+    var MIN = phone ? 19 : Math.max(22, W * .019), MAX = phone ? 42 : Math.min(104, W * .06);
+    w.style.fontSize = '100px'; var ww = w.offsetWidth / 100, wh = w.offsetHeight / 100, from = w.at;
     var taken = Array.prototype.map.call(hero.querySelectorAll('.hero-row h1, .hero-row p'), rectOf);
-    var from = w.at, top = W < 700 ? 72 : 84;    // below the menu
-    for (var i = 0; i < 400; i++) {
-      var x = m + rnd() * (W - ww - 2 * m), y = top + rnd() * (H - wh - top - 24), r = { l: x, t: y, r: x + ww, b: y + wh };
+    var others = words.filter(function (o) { return o !== w && o.at; }).map(function (o) { return o.at; });
+    var want = MIN + (MAX - MIN) * Math.pow(rnd(), 1.25), TRIES = 900;
+    for (var i = 0; i < TRIES; i++) {
+      var s = Math.max(MIN, want * (1 - .8 * i / TRIES)), rw = ww * s, rh = wh * s;
+      if (rw > W - 2 * m) continue;
+      var x = m + rnd() * (W - rw - 2 * m), y = top + rnd() * (H - rh - top - 20), r = { l: x, t: y, r: x + rw, b: y + rh, s: s };
       var d = Math.hypot(Math.max(r.l - b.x, b.x - r.r, 0), Math.max(r.t - b.y, b.y - r.b, 0));
-      if (d < b.r * (i < 300 ? 1.03 : .92) || d > b.r * (i < 200 ? 1.35 : 1.8)) continue;
-      if (taken.some(function (t) { return hits(r, t, 18); }) || (other && other.at && hits(r, other.at, 24))) continue;
-      if (from && i < 300 && Math.hypot(r.l - from.l, r.t - from.t) < Math.min(W, H) * .25) continue;
+      if (d < b.r * 1.02) continue;
+      if (taken.some(function (t) { return hits(r, t, phone ? 8 : 16); }) || others.some(function (o) { return hits(r, o, phone ? 5 : 10); })) continue;
+      if (from && i < TRIES / 2 && Math.hypot(r.l - from.l, r.t - from.t) < Math.min(W, H) * .15) continue;
       return r;
     }
     return null;
   }
-  function put(w, r) { w.at = r; w.style.left = Math.round(r.l) + 'px'; w.style.top = Math.round(r.t) + 'px'; }
+  function put(w, r) { w.at = r; w.style.fontSize = r.s.toFixed(1) + 'px'; w.style.left = Math.round(r.l) + 'px'; w.style.top = Math.round(r.t) + 'px'; }
   function setAll() {
     if (over) return;
     if (beam) beam.stop();
-    seed = 11; words.forEach(function (w) { w.at = null; });
-    words.forEach(function (w, i) { var r = place(w, words[1 - i], same); if (r) put(w, r); w.classList.toggle('is-set', !!r); });
+    seed = 29;
+    var n = hero.clientWidth < 700 ? 5 : 8;      // as many of these as find room
+    words.forEach(function (w) { w.remove(); }); words = [];
+    [0, 1, 7, 4, 9, 2, 5, 6].slice(0, n).map(function (i) { return ALL[i]; }).forEach(function (say) {
+      var w = document.createElement('span'); box.appendChild(w); show(w, say);
+      var r = place(w, same);
+      if (!r) { w.remove(); return; }
+      put(w, r); w.classList.add('is-set'); words.push(w);
+    });
   }
 
   function change() {
-    var i = Math.random() < .75 ? turn : 1 - turn, w = words[i], other = words[1 - i]; turn = 1 - i;
-    var can = LANGS.filter(function (l) { return l !== w.lang && l !== other.lang; });
-    if (can[0] === 'la') can.push('la');         // Latin comes back more often: it is the name
-    var was = w.cloneNode(true), lang = w.lang, text = w.textContent;
-    w.lang = can[Math.random() * can.length | 0]; w.textContent = SAY[w.lang][i];
-    var r = place(w, other, Math.random);
-    if (!r) { w.lang = lang; w.textContent = text; return; }
-    box.appendChild(was); put(w, r); w.classList.add('is-set');
+    var can = words.filter(function (w) { return w !== last; }), w = can[Math.random() * can.length | 0]; if (!w) return;
+    var shown = words.map(function (o) { return o.say; }), latin = shown.some(function (o) { return o.lang === 'la' && o !== w.say; });
+    var next = ALL.filter(function (o) { return shown.indexOf(o) < 0 && (latin || o.lang === 'la'); });   // Latin, the name, is always there
+    if (!next.length) next = ALL.filter(function (o) { return shown.indexOf(o) < 0; });
+    var was = w.cloneNode(true), say = w.say, at = w.at;
+    show(w, next[Math.random() * next.length | 0]);
+    var r = place(w, Math.random);
+    if (!r) { show(w, say); put(w, at); return; }
+    last = w; was.classList.add('is-leaving'); box.appendChild(was); put(w, r);
     var mine = beam = discoBeam(was, w, function (el) { return [el]; }, hero.clientWidth < 700, function () { if (beam === mine) beam = null; });
   }
   function tick() {
@@ -64,6 +80,6 @@
   DiscoPage.keep({ disconnect: function () { over = true; clearTimeout(timer); ro.disconnect(); if (beam) beam.stop(); } });
   (document.fonts && document.fonts.ready || Promise.resolve()).then(function () {
     if (over) return;
-    ro.observe(hero); if (!still) timer = setTimeout(tick, 2600);
+    ro.observe(hero); if (!still) timer = setTimeout(tick, 2400);
   });
 })();

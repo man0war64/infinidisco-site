@@ -592,9 +592,15 @@ a.pillar:hover { background: #ECECEC; }
 
 
 /* the words around the ball (hero-words.js places and changes them) */
-.hero-words { position: absolute; inset: 0; margin: 0; pointer-events: none; }
-.hero-words > span { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: clamp(21px, 2.9vw, 46px); font-weight: 500; line-height: 1.25; letter-spacing: -.02em; color: var(--white); opacity: 0; transition: opacity .5s ease; }
+.hero-words { position: absolute; inset: 0; z-index: 1; margin: 0; pointer-events: none; }
+.hero-words > span { position: absolute; left: 0; top: 0; white-space: nowrap; font-weight: 500; line-height: 1.15; letter-spacing: -.025em; color: var(--white); opacity: 0; transition: opacity .5s ease; }
 .hero-words > .is-set { opacity: 1; }
 .hero-words > .is-we { color: var(--cryo); }
 .hero-words [lang="zh-Hans"] { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif; letter-spacing: .02em; }
 .only-read { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* a long headline crosses the ball on wide screens: the ball falls into shade behind it */
+@media (min-width: 900px) {
+  [data-ball="home"] .hero-row { z-index: 0; }
+  [data-ball="home"] .hero-row > div { position: relative; }
+  [data-ball="home"] .hero-row > div::before { content: ""; position: absolute; z-index: -1; inset: -22px -40px; border-radius: 40px; background: rgba(31,31,31,.8); box-shadow: 0 0 44px 34px rgba(31,31,31,.8); pointer-events: none; }
+}
