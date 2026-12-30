@@ -39,6 +39,7 @@ function run() {
     if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
     if (W >= 900) { R = Math.min(H * M.r, W * M.r * .74); cx = W * M.x; cy = H * M.y; }
     else { R = Math.min(W * .47, H * .29) * (mode === 'in' ? 1.35 : 1); cx = W * (mode === 'in' ? .78 : .6); cy = H * .36; }
+    hero.ball = { x: cx, y: cy, r: R };          // hero-words.js keeps its words around it
   }
   function pick() { for (var i = 0; i < 60; i++) { var t = tiles[rnd() * tiles.length | 0]; turn(t.c); if (Z > .4 && cx + X * R < W && cy + Y * R < H) return t; } return tiles[0]; }
   function draw() {
