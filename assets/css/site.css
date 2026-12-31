@@ -646,7 +646,6 @@ a.pillar:hover { background: #ECECEC; }
 .beta .beta-wide { flex-basis: 100%; }
 .beta :is(input, textarea) { width: 100%; min-height: 46px; padding: 0 14px; border: 1px solid #6A6A6A; border-radius: 4px; background: #2A2A2A; color: var(--white); font: 500 16px/1.2 "Manrope", sans-serif; }
 .beta textarea { min-height: 92px; padding: 12px 14px; line-height: 1.4; resize: vertical; }
-.beta ::placeholder { color: #9C9C9C; opacity: 1; }
 .beta :is(input, textarea):focus { outline: 2px solid var(--cryo); outline-offset: 1px; border-color: transparent; }
 .beta :is(input, textarea)[aria-invalid] { border-color: var(--blush); }
 .beta .btn { min-height: 46px; border: 0; cursor: pointer; }
