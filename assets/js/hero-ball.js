@@ -41,7 +41,13 @@ function run() {
     if (W >= 900) { R = Math.min(H * M.r, W * M.r * .74); cx = W * M.x; cy = H * M.y; }
     else { R = Math.min(W * .47, H * .29) * (mode === 'in' ? 1.35 : 1); cx = W * (mode === 'in' ? .78 : .6); cy = H * .36; }
     hero.ball = { x: cx, y: cy, r: R };          // hero-words.js keeps its words around it
-    hero.style.setProperty('--ball-left', Math.round(cx - R) + 'px');   // the headline centres itself in the space beside it (site.css)
+    // the headline is sized to the space beside the ball, and centred in the space at its own height, where the ball curves away (site.css)
+    hero.style.setProperty('--ball-left', Math.round(cx - R) + 'px');
+    var h1 = hero.querySelector('.hero-claim');
+    if (h1) {
+      var box = h1.getBoundingClientRect(), dy = box.top - hero.getBoundingClientRect().top + box.height / 4 - cy;   // the middle of its first line
+      hero.style.setProperty('--ball-edge', Math.round(cx - Math.sqrt(R * R - Math.pow(Math.min(Math.abs(dy), R * .9), 2))) + 'px');
+    }
   }
   function pick() { for (var i = 0; i < 60; i++) { var t = tiles[rnd() * tiles.length | 0]; turn(t.c); if (Z > .4 && cx + X * R < W && cy + Y * R < H) return t; } return tiles[0]; }
   function draw() {
