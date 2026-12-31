@@ -39,7 +39,8 @@ function run() {
     var w = Math.round(W * DPR), h = Math.round(H * DPR);
     if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
     if (W >= 900) { R = Math.min(H * M.r, W * M.r * .74); cx = W * M.x; cy = H * M.y; }
-    else { R = Math.min(W * .47, H * .29) * (mode === 'in' ? 1.35 : 1); cx = W * (mode === 'in' ? .78 : .6); cy = H * .36; }
+    else { R = Math.min(W * .47, H * .29) * (mode === 'in' ? 1.35 : 1); cx = W * (mode === 'in' ? .78 : .6); cy = H * .36;
+      if (hero.classList.contains('hero-ask')) { R = Math.min(W * .47, 200); cy = R + 110; } }   // (the ball at the top, the form under it, however long the page)
     hero.ball = { x: cx, y: cy, r: R };          // hero-words.js keeps its words around it
     // the headline is sized to the space beside the ball, and centred in the space at its own height, where the ball curves away (site.css)
     hero.style.setProperty('--ball-left', Math.round(cx - R) + 'px');

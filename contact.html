@@ -13,8 +13,8 @@
 <meta property="og:url" content="https://infinidisco.com/contact.html">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/xn7gYHE41ni1AdIRggexSvfedN4.woff2" crossorigin>
-<link rel="stylesheet" href="assets/fonts/manrope.css?v=2026-12-31k">
-<link rel="stylesheet" href="assets/css/site.css?v=2026-12-31k">
+<link rel="stylesheet" href="assets/fonts/manrope.css?v=2026-12-31l">
+<link rel="stylesheet" href="assets/css/site.css?v=2026-12-31l">
 <script>document.documentElement.classList.add("js");try{var pe=sessionStorage.getItem("pt-enter");if(pe)document.documentElement.classList.add("pt-entering")}catch(e){}addEventListener("load",function(){setTimeout(function(){var c=document.documentElement.classList;if(c.contains("pt-entering"))c.remove("pt-entering","pt-active")},1500)});</script>
 </head>
 <body>
@@ -36,13 +36,21 @@
 </header>
 
 <main>
-  <section class="hero dark org-hero" id="top" data-ball="ai">
+  <section class="hero dark org-hero hero-ask" id="top" data-ball="ai">
     <canvas class="org-gl" aria-hidden="true"></canvas>
     <div class="hero-content">
       <div class="wrap hero-row">
         <div>
           <h1 class="display">Say hello.</h1>
-          <p class="hero-sub hero-mail"><a href="mailto:hello@infinidisco.com">hello@infinidisco.com</a><br><a href="mailto:info@infinidisco.com">info@infinidisco.com</a></p>
+          <form class="sform" id="hello" action="https://app.infinidisco.com/v1/hello" method="post" novalidate data-thanks="Thank you, your message is on its way. We’ll write back to you by email.">
+            <label>Name<input name="name" type="text" autocomplete="name" maxlength="120" required data-ask="Please enter your name."></label>
+            <label>Email<input name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" required data-ask="Please enter your email address, like name@example.com."></label>
+            <label class="sform-wide">Message<textarea name="message" rows="5" maxlength="4000" required data-ask="Please write a message."></textarea></label>
+            <label class="sform-trap" aria-hidden="true">Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+            <button class="btn btn-blush" type="submit">Send</button>
+          </form>
+          <p class="sform-said" role="status"></p>
+          <p class="hero-sub hero-mail">Or write to <a href="mailto:hello@infinidisco.com">hello@infinidisco.com</a> or <a href="mailto:info@infinidisco.com">info@infinidisco.com</a>.</p>
         </div>
       </div>
     </div>
@@ -61,7 +69,8 @@
   </div>
 </section>
 
-<script src="assets/js/site.js?v=2026-12-31k" onerror="document.documentElement.className=''"></script>
-<script src="assets/js/hero-ball.js?v=2026-12-31k"></script>
+<script src="assets/js/site.js?v=2026-12-31l" onerror="document.documentElement.className=''"></script>
+<script src="assets/js/hero-ball.js?v=2026-12-31l"></script>
+<script src="assets/js/forms.js?v=2026-12-31l"></script>
 </body>
 </html>

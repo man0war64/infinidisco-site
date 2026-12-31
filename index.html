@@ -13,8 +13,8 @@
 <meta property="og:url" content="https://infinidisco.com/">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/xn7gYHE41ni1AdIRggexSvfedN4.woff2" crossorigin>
-<link rel="stylesheet" href="assets/fonts/manrope.css?v=2026-12-31k">
-<link rel="stylesheet" href="assets/css/site.css?v=2026-12-31k">
+<link rel="stylesheet" href="assets/fonts/manrope.css?v=2026-12-31l">
+<link rel="stylesheet" href="assets/css/site.css?v=2026-12-31l">
 <script>document.documentElement.classList.add("js");try{var pe=sessionStorage.getItem("pt-enter");if(pe)document.documentElement.classList.add("pt-entering")}catch(e){}addEventListener("load",function(){setTimeout(function(){var c=document.documentElement.classList;if(c.contains("pt-entering"))c.remove("pt-entering","pt-active")},1500)});</script>
 </head>
 <body>
@@ -70,16 +70,16 @@
     <div class="contact-row">
       <h2 class="contact-title two-says"><em class="is-on">Bring what you know.<br><span>We’ll add to it.</span></em><em aria-hidden="true">We bring what we know.<br><span>You’ll add to it.</span></em></h2>
       <a class="btn btn-blush" href="https://app.infinidisco.com/signin">Sign in</a>
-      <p class="contact-note">infini<span class="disco">disco</span> is in early development. Sign-in is open to a lucky few, especially from the University of Michigan.<br><a class="beta-open" href="mailto:hello@infinidisco.com?subject=infinidisco%20public%20beta">Register your interest</a> for the public beta.</p>
-      <form class="beta" id="beta" action="https://app.infinidisco.com/v1/interest" method="post" novalidate hidden>
-        <label>Name<input name="name" type="text" autocomplete="name" maxlength="120" required></label>
-        <label>Email<input name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" required></label>
-        <label class="beta-wide"><span>What do you do? <i>(optional)</i></span><input name="does" type="text" autocomplete="off" maxlength="200"></label>
-        <label class="beta-wide"><span>What would you use infini<span class="disco">disco</span> for? <i>(optional)</i></span><textarea name="use" rows="3" maxlength="1000"></textarea></label>
-        <label class="beta-trap" aria-hidden="true">Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+      <p class="contact-note">infini<span class="disco">disco</span> is in early development. Sign-in is open to a lucky few, especially from the University of Michigan.<br><a data-opens="beta" href="mailto:hello@infinidisco.com?subject=infinidisco%20public%20beta">Register your interest</a> for the public beta.</p>
+      <form class="sform" id="beta" data-thanks="Thank you, you’re on the list. We’ll write to you when the public beta opens." action="https://app.infinidisco.com/v1/interest" method="post" novalidate hidden>
+        <label>Name<input name="name" type="text" autocomplete="name" maxlength="120" required data-ask="Please enter your name."></label>
+        <label>Email<input name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" required data-ask="Please enter your email address, like name@example.com."></label>
+        <label class="sform-wide"><span>What do you do? <i>(optional)</i></span><input name="does" type="text" autocomplete="off" maxlength="200"></label>
+        <label class="sform-wide"><span>What would you use infini<span class="disco">disco</span> for? <i>(optional)</i></span><textarea name="use" rows="3" maxlength="1000"></textarea></label>
+        <label class="sform-trap" aria-hidden="true">Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
         <button class="btn btn-blush" type="submit">Register</button>
       </form>
-      <p class="beta-said" role="status"></p>
+      <p class="sform-said" role="status"></p>
     </div>
     <footer class="footer">
       <img src="assets/img/logo-white.svg" alt="infinidisco" width="133" height="26">
@@ -90,10 +90,10 @@
   </div>
 </section>
 
-<script src="assets/js/site.js?v=2026-12-31k" onerror="document.documentElement.className=''"></script>
-<script src="assets/js/hero-ball.js?v=2026-12-31k"></script>
-<script src="assets/js/hero-words.js?v=2026-12-31k"></script>
-<script src="assets/js/two-says.js?v=2026-12-31k"></script>
-<script src="assets/js/beta.js?v=2026-12-31k"></script>
+<script src="assets/js/site.js?v=2026-12-31l" onerror="document.documentElement.className=''"></script>
+<script src="assets/js/hero-ball.js?v=2026-12-31l"></script>
+<script src="assets/js/hero-words.js?v=2026-12-31l"></script>
+<script src="assets/js/two-says.js?v=2026-12-31l"></script>
+<script src="assets/js/forms.js?v=2026-12-31l"></script>
 </body>
 </html>
