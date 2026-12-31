@@ -639,12 +639,16 @@ a.pillar:hover { background: #ECECEC; }
 .contact-note a { color: var(--cryo); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 
 /* the public beta: a small form under the note, opened by its link (beta.js) */
-.beta { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px; width: 100%; max-width: 720px; }
+.beta { scroll-margin: 90px 0 32px; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px; width: 100%; max-width: 720px; }
 .beta[hidden], .beta-said:empty { display: none; }
 .beta label { flex: 1 1 220px; display: grid; gap: 6px; font-size: 13px; font-weight: 600; color: #CFCFCF; }
-.beta input { width: 100%; min-height: 46px; padding: 0 14px; border: 1px solid #6A6A6A; border-radius: 4px; background: #2A2A2A; color: var(--white); font: 500 16px/1.2 "Manrope", sans-serif; }
-.beta input:focus { outline: 2px solid var(--cryo); outline-offset: 1px; border-color: transparent; }
-.beta input[aria-invalid] { border-color: var(--blush); }
+.beta label i { font-style: normal; font-weight: 500; color: #9C9C9C; }
+.beta .beta-wide { flex-basis: 100%; }
+.beta :is(input, textarea) { width: 100%; min-height: 46px; padding: 0 14px; border: 1px solid #6A6A6A; border-radius: 4px; background: #2A2A2A; color: var(--white); font: 500 16px/1.2 "Manrope", sans-serif; }
+.beta textarea { min-height: 92px; padding: 12px 14px; line-height: 1.4; resize: vertical; }
+.beta ::placeholder { color: #9C9C9C; opacity: 1; }
+.beta :is(input, textarea):focus { outline: 2px solid var(--cryo); outline-offset: 1px; border-color: transparent; }
+.beta :is(input, textarea)[aria-invalid] { border-color: var(--blush); }
 .beta .btn { min-height: 46px; border: 0; cursor: pointer; }
 .beta .btn:disabled { opacity: .6; cursor: default; }
 .beta .beta-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
@@ -653,3 +657,4 @@ a.pillar:hover { background: #ECECEC; }
 .beta-said a { color: inherit; text-decoration: underline; }
 .contact-row:has(.beta) > .beta, .contact-row:has(.beta) > .beta-said { margin-top: -12px; }
 @media (max-width: 560px) { .beta label, .beta .btn { flex: 1 1 100%; width: 100%; } }
+@media (max-width: 1100px) { .beta { scroll-margin-bottom: 96px; } }   /* (clear of the menu bar that floats at the bottom) */
