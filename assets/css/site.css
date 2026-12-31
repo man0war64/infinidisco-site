@@ -610,3 +610,7 @@ a.pillar:hover { background: #ECECEC; }
 .hero-mail a { color: var(--cryo); text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
 .foot-only { padding-top: 0; padding-bottom: 48px; }
 .foot-only .footer { margin-top: 0; }
+
+/* the home page's claim: pink, its second line centred under the first where there is room */
+.hero-claim { color: var(--blush); }
+@media (min-width: 700px) { .hero-claim { text-align: center; } }
