@@ -651,7 +651,6 @@ a.pillar:hover { background: #ECECEC; }
 .sform .sform-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .sform-said { color: var(--cryo); font-weight: 500; }
 .sform-said.is-bad { color: var(--blush); }
-.sform-said a { color: inherit; text-decoration: underline; }
 .contact-row:has(.sform) > .sform, .contact-row:has(.sform) > .sform-said { margin-top: -12px; }
 @media (max-width: 560px) { .sform label, .sform .btn { flex: 1 1 100%; width: 100%; } }
 @media (max-width: 1100px) { .sform { scroll-margin-bottom: 96px; } }   /* (clear of the menu bar that floats at the bottom) */

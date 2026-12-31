@@ -8,9 +8,8 @@
     var said = form.nextElementSibling, link = document.querySelector('[data-opens="' + form.id + '"]'), send = form.querySelector('button'), label = send.textContent, busy = false;
     var fields = Array.prototype.filter.call(form.elements, function (f) { return f.name; });
     function field(n) { return fields.filter(function (f) { return f.name === n; })[0]; }
-    function say(text, bad, mail) {
+    function say(text, bad) {
       said.textContent = text; said.classList.toggle('is-bad', !!bad);
-      if (mail) { var a = document.createElement('a'); a.href = 'mailto:hello@infinidisco.com'; a.textContent = 'hello@infinidisco.com'; said.append(' You can also write to ', a, '.'); }
     }
     function wrong(f, text) { say(text, true); f.setAttribute('aria-invalid', 'true'); f.focus(); }
     function open(on) { form.hidden = !on; link.setAttribute('aria-expanded', String(on)); }
@@ -36,8 +35,8 @@
         .then(function (x) {
           if (x.r.ok) { form.reset(); fields.forEach(function (f) { f.removeAttribute('aria-invalid'); }); if (link) { open(false); link.focus({ preventScroll: true }); } say(form.dataset.thanks); return; }
           if (x.r.status === 422) { wrong({ bad_name: field('name'), bad_email: field('email') }[x.b.error] || form.querySelector('textarea'), x.b.message || 'Please check what you entered.'); return; }
-          say(x.r.status === 429 ? 'Too many tries. Please wait a minute and try again.' : 'That didn’t go through. Please try again.', true, x.r.status !== 429);
-        }, function () { say('That didn’t go through. Please check your connection and try again.', true, true); })
+          say(x.r.status === 429 ? 'Too many tries. Please wait a minute and try again.' : 'That didn’t go through. Please try again.', true);
+        }, function () { say('That didn’t go through. Please check your connection and try again.', true); })
         .then(function () { clearTimeout(late); busy = false; send.disabled = false; send.textContent = label; });
     });
   });

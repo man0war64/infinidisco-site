@@ -34,6 +34,12 @@ function run() {
   }
   var W, H, R, cx, cy, spin = .6, cs, sn, next = .2, arcs = [], X = 0, Y = 0, Z = 0;
   function turn(v) { var z = v[2] * cs - v[0] * sn; X = v[0] * cs + v[2] * sn; Y = v[1] * ct - z * st; Z = v[1] * st + z * ct; }
+  // where something stands in the hero, by the layout: the page is drawn smaller while it swaps in, which getBoundingClientRect would measure
+  hero.placeOf = function (el) {
+    var x = 0, y = 0;
+    for (var n = el; n && n !== hero; n = n.offsetParent) { x += n.offsetLeft; y += n.offsetTop; }
+    return { l: x, t: y, r: x + el.offsetWidth, b: y + el.offsetHeight };
+  };
   function size() {
     W = hero.clientWidth; H = hero.clientHeight;
     var w = Math.round(W * DPR), h = Math.round(H * DPR);
@@ -46,7 +52,7 @@ function run() {
     hero.style.setProperty('--ball-left', Math.round(cx - R) + 'px');
     var h1 = hero.querySelector('.hero-claim');
     if (h1) {
-      var box = h1.getBoundingClientRect(), dy = box.top - hero.getBoundingClientRect().top + box.height / 4 - cy;   // the middle of its first line
+      var box = hero.placeOf(h1), dy = box.t + (box.b - box.t) / 4 - cy;   // the middle of its first line
       hero.style.setProperty('--ball-edge', Math.round(cx - Math.sqrt(R * R - Math.pow(Math.min(Math.abs(dy), R * .9), 2))) + 'px');
     }
   }

@@ -27,7 +27,6 @@
   var seed = 0;
   function same() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
 
-  function rectOf(el) { var h = hero.getBoundingClientRect(), r = el.getBoundingClientRect(); return { l: r.left - h.left, t: r.top - h.top, r: r.right - h.left, b: r.bottom - h.top }; }
   function hits(a, b, pad) { return a.l < b.r + pad && a.r > b.l - pad && a.t < b.b + pad && a.b > b.t - pad; }
   function show(w, say) { w.say = say; w.lang = say.lang; w.textContent = say.text; w.classList.toggle('is-we', say.we); }
   // a size and a free place for a word; from tries near the largest size down to the smallest
@@ -35,7 +34,7 @@
     var W = hero.clientWidth, H = hero.clientHeight, b = hero.ball, phone = W < 700, m = phone ? 18 : 36, top = phone ? 70 : 84;
     var MIN = phone ? 19 : Math.max(22, W * .019), MAX = phone ? 42 : Math.min(104, W * .06);
     w.style.fontSize = '100px'; var ww = w.offsetWidth / 100, wh = w.offsetHeight / 100, from = w.at;
-    var taken = Array.prototype.map.call(hero.querySelectorAll('.hero-row h1, .hero-row p'), rectOf);
+    var taken = Array.prototype.map.call(hero.querySelectorAll('.hero-row h1, .hero-row p'), hero.placeOf);
     var others = words.filter(function (o) { return o !== w && o.at; }).map(function (o) { return o.at; });
     var want = MIN + (MAX - MIN) * Math.pow(rnd(), 1.25), TRIES = 900;
     for (var i = 0; i < TRIES; i++) {
