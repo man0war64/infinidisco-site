@@ -635,3 +635,5 @@ a.pillar:hover { background: #ECECEC; }
 /* the closing section reaches a little past the page's end: at zooms like 90% or 125% the last row of pixels is only
    partly covered, and what is behind showed there as a white line (a shadow adds nothing to the page's height) */
 .section.dark:has(.footer) { box-shadow: 0 4px 0 var(--ink); }
+
+.contact-note a { color: var(--cryo); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
