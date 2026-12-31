@@ -614,3 +614,9 @@ a.pillar:hover { background: #ECECEC; }
 
 /* the home page's claim: pink, its second line centred under the first */
 .hero-claim { color: var(--blush); text-align: center; }
+/* beside the ball: in the middle of the space between the window's left edge and the ball, and no wider than that space
+   ("Collaboration" is 5.99 letters' heights wide; --ball-left comes from hero-ball.js) */
+@media (min-width: 900px) {
+  .org-hero .hero-row:has(.hero-claim) { max-width: none; }
+  .org-hero .hero-claim { font-size: clamp(60px, calc((var(--ball-left, 45vw) - 2 * var(--pad)) / 5.99), 104px); margin-left: max(0px, calc(var(--ball-left, 45vw) / 2 - var(--pad) - 2.995em)); }
+}
