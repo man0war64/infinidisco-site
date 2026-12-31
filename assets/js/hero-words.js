@@ -1,15 +1,25 @@
-/* infiniDisco: "I learn" (white) and "we learn" (blue) in five languages around the ball on the home page, in many
+/* infiniDisco: "I learn" (white) and "we learn" (blue) in twelve languages around the ball on the home page, in many
    sizes. One at a time beams away (discoBeam in site.js, the menu's transporter) and arrives somewhere else as another
-   word in another size. No word shows twice at once; none covers the headline, the menu, the ball or another word.
+   word in another size. English and
+   Latin come more often and stay longer than the others. No word shows twice at once; none covers the headline, the menu, the ball or another word.
    Still for reduced motion and in the page switch's previews. Runs again each time the home page is swapped in;
    DiscoPage ends it. */
 (function () {
   var hero = document.querySelector('[data-ball]'), box = hero && hero.querySelector('.hero-words');
   if (!box || !hero.ball) return;
   var root = document.documentElement, words = Array.prototype.slice.call(box.children);
-  var SAY = [['la', 'disco', 'discimus'], ['en', 'I learn', 'we learn'], ['zh-Hans', '我学习', '我们学习'], ['hu', 'tanulok', 'tanulunk'], ['fr', 'j’apprends', 'nous apprenons']];
+  var SAY = [['la', 'disco', 'discimus'], ['en', 'I learn', 'we learn'], ['zh-Hans', '我学习', '我们学习'], ['hu', 'tanulok', 'tanulunk'], ['fr', 'j’apprends', 'nous apprenons'],
+    ['es', 'aprendo', 'aprendemos'], ['el', 'μαθαίνω', 'μαθαίνουμε'], ['uk', 'вчуся', 'вчимося'], ['ru', 'учусь', 'учимся'], ['ja', '私は学ぶ', '私たちは学ぶ'],
+    ['de', 'ich lerne', 'wir lernen'], ['it', 'imparo', 'impariamo']];
   var ALL = [];                                  // every word: { lang, text, we }, the Latin pair first
   SAY.forEach(function (l) { ALL.push({ lang: l[0], text: l[1], we: false }, { lang: l[0], text: l[2], we: true }); });
+  function often(say) { return say.lang === 'la' || say.lang === 'en'; }
+  // one of a list, by weight
+  function pick(list, weight) {
+    var sum = list.reduce(function (a, o) { return a + weight(o); }, 0), x = Math.random() * sum;
+    for (var i = 0; i < list.length - 1; i++) { x -= weight(list[i]); if (x < 0) break; }
+    return list[i];
+  }
   var still = root.classList.contains('pt-preview') || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !box.animate;
   var EVERY = 2100, beam = null, timer = 0, last = null, over = false;
 
@@ -47,7 +57,7 @@
     seed = 29;
     var n = hero.clientWidth < 700 ? 5 : 8;      // as many of these as find room
     words.forEach(function (w) { w.remove(); }); words = [];
-    [0, 1, 7, 4, 9, 2, 5, 6].slice(0, n).map(function (i) { return ALL[i]; }).forEach(function (say) {
+    [0, 3, 1, 12, 11, 2, 15, 4].slice(0, n).map(function (i) { return ALL[i]; }).forEach(function (say) {
       var w = document.createElement('span'); box.appendChild(w); show(w, say);
       var r = place(w, same);
       if (!r) { w.remove(); return; }
@@ -56,12 +66,14 @@
   }
 
   function change() {
-    var can = words.filter(function (w) { return w !== last; }), w = can[Math.random() * can.length | 0]; if (!w) return;
-    var shown = words.map(function (o) { return o.say; }), latin = shown.some(function (o) { return o.lang === 'la' && o !== w.say; });
-    var next = ALL.filter(function (o) { return shown.indexOf(o) < 0 && (latin || o.lang === 'la'); });   // Latin, the name, is always there
-    if (!next.length) next = ALL.filter(function (o) { return shown.indexOf(o) < 0; });
+    var can = words.filter(function (w) { return w !== last; }), w = can.length && pick(can, function (o) { return often(o.say) ? 1 : 2; }); if (!w) return;
+    var shown = words.map(function (o) { return o.say; }), free = ALL.filter(function (o) { return shown.indexOf(o) < 0; });
+    // Latin, the name, is always there, and so is English
+    var gone = ['la', 'en'].filter(function (l) { return !shown.some(function (o) { return o.lang === l && o !== w.say; }); })[0];
+    var next = free.filter(function (o) { return !gone || o.lang === gone; });
+    if (!next.length) next = free;
     var was = w.cloneNode(true), say = w.say, at = w.at;
-    show(w, next[Math.random() * next.length | 0]);
+    show(w, pick(next, function (o) { return often(o) ? 5 : 1; }));
     var r = place(w, Math.random);
     if (!r) { show(w, say); put(w, at); return; }
     last = w; was.classList.add('is-leaving'); box.appendChild(was); put(w, r);
@@ -78,7 +90,9 @@
   var size = '';
   var ro = new ResizeObserver(function () { var s = hero.clientWidth + 'x' + hero.clientHeight; if (s !== size) { size = s; setAll(); } });
   DiscoPage.keep({ disconnect: function () { over = true; clearTimeout(timer); ro.disconnect(); if (beam) beam.stop(); } });
-  (document.fonts && document.fonts.ready || Promise.resolve()).then(function () {
+  // every alphabet first: a word is measured in the letters it is shown in
+  var letters = document.fonts && document.fonts.load ? document.fonts.load('500 40px Manrope', ALL.map(function (o) { return o.text; }).join('')).catch(function () {}) : Promise.resolve();
+  letters.then(function () { return document.fonts && document.fonts.ready; }).then(function () {
     if (over) return;
     ro.observe(hero); if (!still) timer = setTimeout(tick, 2400);
   });

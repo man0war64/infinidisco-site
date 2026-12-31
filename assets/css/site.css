@@ -596,6 +596,7 @@ a.pillar:hover { background: #ECECEC; }
 .hero-words > span { position: absolute; left: 0; top: 0; white-space: nowrap; font-weight: 500; line-height: 1.15; letter-spacing: -.025em; color: var(--white); opacity: 0; transition: opacity .5s ease; }
 .hero-words > .is-set { opacity: 1; }
 .hero-words > .is-we { color: var(--cryo); }
+.hero-words [lang="ja"] { font-family: "Hiragino Sans", "Yu Gothic", "Noto Sans CJK JP", "Noto Sans JP", sans-serif; letter-spacing: .02em; }
 .hero-words [lang="zh-Hans"] { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif; letter-spacing: .02em; }
 .only-read { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* a long headline crosses the ball on wide screens: the ball falls into shade behind it */
@@ -611,6 +612,5 @@ a.pillar:hover { background: #ECECEC; }
 .foot-only { padding-top: 0; padding-bottom: 48px; }
 .foot-only .footer { margin-top: 0; }
 
-/* the home page's claim: pink, its second line centred under the first where there is room */
-.hero-claim { color: var(--blush); }
-@media (min-width: 700px) { .hero-claim { text-align: center; } }
+/* the home page's claim: pink, its second line centred under the first */
+.hero-claim { color: var(--blush); text-align: center; }
