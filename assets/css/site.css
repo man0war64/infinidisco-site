@@ -637,3 +637,19 @@ a.pillar:hover { background: #ECECEC; }
 .section.dark:has(.footer) { box-shadow: 0 4px 0 var(--ink); }
 
 .contact-note a { color: var(--cryo); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+
+/* the public beta: a small form under the note, opened by its link (beta.js) */
+.beta { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px; width: 100%; max-width: 720px; }
+.beta[hidden], .beta-said:empty { display: none; }
+.beta label { flex: 1 1 220px; display: grid; gap: 6px; font-size: 13px; font-weight: 600; color: #CFCFCF; }
+.beta input { width: 100%; min-height: 46px; padding: 0 14px; border: 1px solid #6A6A6A; border-radius: 4px; background: #2A2A2A; color: var(--white); font: 500 16px/1.2 "Manrope", sans-serif; }
+.beta input:focus { outline: 2px solid var(--cryo); outline-offset: 1px; border-color: transparent; }
+.beta input[aria-invalid] { border-color: var(--blush); }
+.beta .btn { min-height: 46px; border: 0; cursor: pointer; }
+.beta .btn:disabled { opacity: .6; cursor: default; }
+.beta .beta-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.beta-said { color: var(--cryo); font-weight: 500; }
+.beta-said.is-bad { color: var(--blush); }
+.beta-said a { color: inherit; text-decoration: underline; }
+.contact-row:has(.beta) > .beta, .contact-row:has(.beta) > .beta-said { margin-top: -12px; }
+@media (max-width: 560px) { .beta label, .beta .btn { flex: 1 1 100%; width: 100%; } }
